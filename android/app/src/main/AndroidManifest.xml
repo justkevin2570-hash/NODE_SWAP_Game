@@ -1,8 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 랭킹(Play 게임즈 서비스) 연결용 -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="node_swap_game"
+        android:label="Symmetry Rush"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Play 게임즈 서비스 (랭킹). 값은 res/values/games-ids.xml -->
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/game_services_project_id" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -40,6 +46,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- 설정의 [의견 보내기]: 메일 앱 열기 -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
         </intent>
     </queries>
 </manifest>
