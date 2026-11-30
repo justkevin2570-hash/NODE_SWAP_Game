@@ -18,7 +18,7 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   runApp(ProviderScope(
     overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: const SymmetryRushApp(),
+    child: const SymmetryRushApp(showLogo: true),
   ));
 }
 

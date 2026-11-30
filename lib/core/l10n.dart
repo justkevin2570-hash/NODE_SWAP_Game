@@ -28,6 +28,9 @@ String tr(String ko, [Map<String, Object?> args = const {}]) {
 Iterable<String> get debugTranslationKeys => _en.keys;
 
 const Map<String, String> _en = {
+  // 로고
+  '로고': 'Logo',
+
   // 타이틀
   '밀고, 돌리고, 대칭을 완성하세요!': 'Swap, rotate, make it symmetric!',
   '러시 시작': 'Start Rush',
