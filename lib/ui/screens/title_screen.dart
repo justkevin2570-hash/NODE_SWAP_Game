@@ -29,7 +29,10 @@ import 'tutorial_screen.dart';
 import '../../core/l10n.dart';
 
 class TitleScreen extends ConsumerStatefulWidget {
-  const TitleScreen({super.key});
+  const TitleScreen({super.key, this.musicFade = const Duration(milliseconds: 600)});
+
+  /// 처음 메뉴 음악이 커지는 시간 (앱을 켤 때 로고에서 넘어오면 길게).
+  final Duration musicFade;
 
   @override
   ConsumerState<TitleScreen> createState() => _TitleScreenState();
@@ -40,7 +43,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(audioProvider).setMusic(Music.menu);
+      ref.read(audioProvider).setMusic(Music.menu, fade: widget.musicFade);
       // 예전에 못 올린 러시 점수가 있으면 다시 올린다.
       ref.read(scoreUploaderProvider).flush();
     });
@@ -188,7 +191,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                                   const SizedBox(height: 10),
                                   tagline,
                                   const Spacer(),
-                                  _DemoBoard(size: demo),
+                                  _DemoBoard(size: demo).animate().fadeIn(delay: 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
                                   const Spacer(),
                                 ],
                               ),
@@ -213,7 +216,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                     const SizedBox(height: 10),
                     tagline,
                     const Spacer(),
-                    _DemoBoard(size: demo),
+                    _DemoBoard(size: demo).animate().fadeIn(delay: 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
                     const Spacer(),
                     ...buttons,
                   ],
