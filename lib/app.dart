@@ -42,7 +42,7 @@ class StartGate extends ConsumerStatefulWidget {
   const StartGate({super.key});
 
   /// 빛이 번져 화면을 다 여는 데 걸리는 시간.
-  static const Duration revealTime = Duration(milliseconds: 1200);
+  static const Duration revealTime = Duration(milliseconds: 2000);
 
   @override
   ConsumerState<StartGate> createState() => _StartGateState();
