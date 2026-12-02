@@ -565,9 +565,15 @@ class CompanyLogoPainter extends CustomPainter {
 /// 먹빛 남색 바탕에서 왼눈·오른눈·입이 각자 다른 쪽에서 날아와 맞춰지고,
 /// 잠깐 멈춘 뒤 오른쪽 눈을 찡긋하고 사라진다. 누르면 바로 넘어간다.
 class CompanyLogoSplash extends StatefulWidget {
-  const CompanyLogoSplash({super.key, required this.onDone, this.sound = true, this.volume = 0.7});
+  const CompanyLogoSplash({super.key, required this.onDone, this.sound = true, this.volume = 0.7, this.onPrepare, this.onExitStart});
 
   final VoidCallback onDone;
+
+  /// 다음 화면을 로고 뒤에서 미리 그려 둘 때(윙크 중) 한 번 불린다.
+  final VoidCallback? onPrepare;
+
+  /// 로고가 사라지기 시작할 때(다음 화면이 번져 나오기 시작할 때) 한 번 불린다.
+  final VoidCallback? onExitStart;
 
   /// 찡긋 소리를 낼지(앱의 소리 끄기 설정을 따른다).
   final bool sound;
@@ -576,7 +582,7 @@ class CompanyLogoSplash extends StatefulWidget {
   final double volume;
 
   /// 전체 길이(초). 시간표는 [LogoAssembly] 에 있다.
-  static const Duration total = Duration(milliseconds: 3300);
+  static const Duration total = Duration(milliseconds: 4000);
 
   /// 로고 색: 한지 미색.
   static const Color logoColor = Color(0xFFF3EAD8);
@@ -595,8 +601,14 @@ class LogoAssembly {
 
   /// 윙크 시작 — 마지막 조각(입)이 맞춰지고 잠깐 멈춘 뒤.
   static const double wink = 2.30;
-  static const double fadeFrom = 2.90, fadeSec = 0.40;
-  static const double total = 3.30;
+  static const double fadeFrom = 3.05, fadeSec = 0.95;
+
+  /// 다음 화면이 로고 가운데에서 빛처럼 번져 나오기 시작하는 때(윙크가 끝난 직후).
+  static const double exitFrom = 3.05;
+
+  /// 다음 화면을 로고 뒤에서 미리 그려 두기 시작하는 때(화면이 바뀌는 순간 끊기지 않게).
+  static const double prepareFrom = 2.35;
+  static const double total = 4.00;
 
   /// GSAP back.out(1.6)과 같은 곡선: 살짝 지나쳤다가 돌아오며 제자리에 맞는다.
   static double backOut(double x, [double s = 1.6]) {
@@ -634,7 +646,7 @@ class LogoAssembly {
   /// 전체 투명도: 끝에서 0.4초 동안 사라진다.
   static double opacity(double t) {
     final k = _seg(t, fadeFrom, fadeSec);
-    return 1 - k * k; // power1.in 에 가깝게
+    return 1 - k * k * (3 - 2 * k); // 천천히 시작해 천천히 끝나게
   }
 }
 
@@ -646,6 +658,8 @@ class _CompanyLogoSplashState extends State<CompanyLogoSplash>
   );
   bool _finished = false;
   bool _winked = false;
+  bool _exiting = false;
+  bool _prepared = false;
   AudioPlayer? _player;
 
   @override
@@ -672,6 +686,14 @@ class _CompanyLogoSplashState extends State<CompanyLogoSplash>
 
   /// 눈을 감기 시작하는 순간에 풍경 소리 한 번.
   void _maybeWink() {
+    if (!_prepared && !_finished && _c.value * LogoAssembly.total >= LogoAssembly.prepareFrom) {
+      _prepared = true;
+      widget.onPrepare?.call();
+    }
+    if (!_exiting && !_finished && _c.value * LogoAssembly.total >= LogoAssembly.exitFrom) {
+      _exiting = true;
+      widget.onExitStart?.call();
+    }
     if (_winked || _finished) return;
     if (_c.value * LogoAssembly.total >= LogoAssembly.wink) {
       _winked = true;
