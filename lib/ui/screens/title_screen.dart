@@ -29,7 +29,15 @@ import 'tutorial_screen.dart';
 import '../../core/l10n.dart';
 
 class TitleScreen extends ConsumerStatefulWidget {
-  const TitleScreen({super.key, this.musicFade = const Duration(milliseconds: 600)});
+  const TitleScreen({
+    super.key,
+    this.musicFade = const Duration(milliseconds: 600),
+    this.introDelay = Duration.zero,
+  });
+
+  /// 등장 연출(타일·버튼)과 메뉴 음악을 이만큼 늦게 시작한다.
+  /// 앱을 켤 때는 로고 뒤에서 미리 그려 두었다가, 빛이 번지는 순간에 맞춰 등장시킨다.
+  final Duration introDelay;
 
   /// 처음 메뉴 음악이 커지는 시간 (앱을 켤 때 로고에서 넘어오면 길게).
   final Duration musicFade;
@@ -43,7 +51,9 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(audioProvider).setMusic(Music.menu, fade: widget.musicFade);
+      Future.delayed(widget.introDelay, () {
+        if (mounted) ref.read(audioProvider).setMusic(Music.menu, fade: widget.musicFade);
+      });
       // 예전에 못 올린 러시 점수가 있으면 다시 올린다.
       ref.read(scoreUploaderProvider).flush();
     });
@@ -88,6 +98,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
             ? tr('{size}  |  {n}일 연속 도전 중', {'size': dailySize(now).label, 'n': streak})
             : tr('{size}  |  매일 새로운 한 판', {'size': dailySize(now).label});
     final wide = isWideOf(context);
+    final d = widget.introDelay;
     final topRow = <Widget>[
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -111,7 +122,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
     final tagline = Text(tr('밀고, 돌리고, 대칭을 완성하세요!'),
             style: TextStyles.body.copyWith(color: Palette.inkSoft, fontSize: 17))
         .animate()
-        .fadeIn(delay: 700.ms);
+        .fadeIn(delay: d + 700.ms);
     final buttons = <Widget>[
                     BubblyButton(
                       label: tr('러시 시작'),
@@ -126,7 +137,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                       fontSize: 28,
                       glow: true,
                       onPressed: _startRush,
-                    ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
+                    ).animate().fadeIn(delay: d + 300.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
                     const SizedBox(height: 16),
                     Row(
                       children: [
@@ -152,7 +163,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                           ),
                         ),
                       ],
-                    ).animate().fadeIn(delay: 450.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
+                    ).animate().fadeIn(delay: d + 450.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
                     const SizedBox(height: 12),
                     BubblyButton(
                       label: tr('오늘의 퍼즐'),
@@ -164,7 +175,7 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                       height: 60,
                       fontSize: 20,
                       onPressed: _openDaily,
-                    ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
+                    ).animate().fadeIn(delay: d + 600.ms).slideY(begin: 0.5, curve: Curves.easeOutBack),
     ];
     return Scaffold(
       body: PastelBackground(
@@ -187,11 +198,11 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                               child: Column(
                                 children: [
                                   const Spacer(),
-                                  const _Logo(),
+                                  _Logo(delay: d),
                                   const SizedBox(height: 10),
                                   tagline,
                                   const Spacer(),
-                                  _DemoBoard(size: demo).animate().fadeIn(delay: 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
+                                  _DemoBoard(size: demo).animate().fadeIn(delay: d + 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
                                   const Spacer(),
                                 ],
                               ),
@@ -212,11 +223,11 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                   children: [
                     ...topRow,
                     const Spacer(),
-                    const _Logo(),
+                    _Logo(delay: d),
                     const SizedBox(height: 10),
                     tagline,
                     const Spacer(),
-                    _DemoBoard(size: demo).animate().fadeIn(delay: 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
+                    _DemoBoard(size: demo).animate().fadeIn(delay: d + 350.ms, duration: 450.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack),
                     const Spacer(),
                     ...buttons,
                   ],
@@ -231,7 +242,9 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
 }
 
 class _Logo extends StatelessWidget {
-  const _Logo();
+  const _Logo({this.delay = Duration.zero});
+
+  final Duration delay;
 
   // SYMMETRY: 양 끝에서 가운데로 색이 대칭이 되게 배치 (게임 주제를 로고에도)
   static const _symColors = [
@@ -270,7 +283,7 @@ class _Logo extends StatelessWidget {
       ),
       child: Text(ch, style: TextStyle(fontFamily: kFont, fontSize: size * 0.62, color: Palette.ink)),
     )
-        .animate(delay: (order * 60).ms)
+        .animate(delay: delay + (order * 60).ms)
         .scaleXY(begin: 0, duration: 600.ms, curve: Curves.elasticOut)
         .animate(onPlay: (c) => c.repeat(reverse: true))
         .moveY(begin: 0, end: -size * 0.1, duration: (900 + order * 50).ms, curve: Curves.easeInOut);

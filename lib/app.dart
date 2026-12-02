@@ -42,7 +42,7 @@ class StartGate extends ConsumerStatefulWidget {
   const StartGate({super.key});
 
   /// 빛이 번져 화면을 다 여는 데 걸리는 시간.
-  static const Duration revealTime = Duration(milliseconds: 750);
+  static const Duration revealTime = Duration(milliseconds: 1600);
 
   @override
   ConsumerState<StartGate> createState() => _StartGateState();
@@ -56,9 +56,27 @@ class _StartGateState extends ConsumerState<StartGate> with SingleTickerProvider
   bool _revealing = false;
   bool _overlayGone = false;
 
+  /// 타이틀을 로고 뒤에서 미리 그려 두었는지, 그리고 그 등장 연출을 얼마나 늦출지.
+  bool _titleBuilt = false;
+  Duration _introDelay = Duration.zero;
+
+  void _prepareTitle() {
+    if (_titleBuilt) return;
+    const lead = LogoAssembly.exitFrom - LogoAssembly.prepareFrom;
+    setState(() {
+      _titleBuilt = true;
+      _introDelay = Duration(milliseconds: (lead * 1000).round());
+    });
+  }
+
   void _startReveal() {
     if (_revealing) return;
-    setState(() => _revealing = true);
+    setState(() {
+      // 로고를 눌러 건너뛰었으면 타이틀을 지금 바로 그리고 등장시킨다.
+      if (!_titleBuilt) _introDelay = Duration.zero;
+      _titleBuilt = true;
+      _revealing = true;
+    });
     _reveal.forward();
   }
 
@@ -74,7 +92,7 @@ class _StartGateState extends ConsumerState<StartGate> with SingleTickerProvider
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (_revealing) const TitleScreen(musicFade: Duration(milliseconds: 1800)),
+        if (_titleBuilt) TitleScreen(musicFade: const Duration(milliseconds: 2500), introDelay: _introDelay),
         if (!_overlayGone)
           AnimatedBuilder(
             animation: _reveal,
@@ -82,11 +100,12 @@ class _StartGateState extends ConsumerState<StartGate> with SingleTickerProvider
               // 효과음 크기를 따른다 (0이면 소리 없음).
               sound: sfx > 0,
               volume: (0.7 * sfx).clamp(0.0, 1.0),
+              onPrepare: _prepareTitle,
               onExitStart: _startReveal,
               onDone: _startReveal,
             ),
             builder: (context, splash) {
-              final k = Curves.easeInCubic.transform(_reveal.value);
+              final k = Curves.easeOutSine.transform(_reveal.value);
               return LayoutBuilder(builder: (context, c) {
                 final size = c.biggest;
                 final far = size.center(Offset.zero).distance + _GlowRingPainter.ringWidth;
@@ -95,7 +114,7 @@ class _StartGateState extends ConsumerState<StartGate> with SingleTickerProvider
                   fit: StackFit.expand,
                   children: [
                     ClipPath(clipper: _HoleClipper(r), child: splash),
-                    if (_revealing) IgnorePointer(child: CustomPaint(painter: _GlowRingPainter(r, 1 - k * k))),
+                    if (_revealing) IgnorePointer(child: CustomPaint(painter: _GlowRingPainter(r, 1 - k))),
                   ],
                 );
               });
@@ -131,7 +150,7 @@ class _HoleClipper extends CustomClipper<Path> {
 class _GlowRingPainter extends CustomPainter {
   _GlowRingPainter(this.r, this.strength);
 
-  static const double ringWidth = 90;
+  static const double ringWidth = 150;
   final double r;
   final double strength;
 
@@ -152,8 +171,8 @@ class _GlowRingPainter extends CustomPainter {
           colors: [
             glow.withValues(alpha: 0),
             glow.withValues(alpha: 0),
-            glow.withValues(alpha: 0.85 * a),
-            pink.withValues(alpha: 0.55 * a),
+            glow.withValues(alpha: 0.6 * a),
+            pink.withValues(alpha: 0.3 * a),
             pink.withValues(alpha: 0),
           ],
           stops: [0, inner / outer, r / outer, (r + ringWidth * 0.35) / outer, 1],

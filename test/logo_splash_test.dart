@@ -23,11 +23,11 @@ Future<void> _pumpApp(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('앱을 켜면 로고가 먼저 나오고 3.3초 뒤 타이틀로 넘어간다', (tester) async {
+  testWidgets('앱을 켜면 로고가 먼저 나오고 4초 뒤 빛이 번지며 타이틀로 넘어간다', (tester) async {
     await _pumpApp(tester);
     expect(find.byType(CompanyLogoSplash), findsOneWidget);
     expect(find.byType(TitleScreen), findsNothing);
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.byType(CompanyLogoSplash), findsNothing);
