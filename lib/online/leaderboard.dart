@@ -209,6 +209,8 @@ class DemoLeaderboard implements LeaderboardService {
 /// 앱에서 쓰는 랭킹 서비스. 테스트에서는 가짜로 바꿔 끼운다.
 final leaderboardProvider = Provider<LeaderboardService>((ref) {
   if (const bool.fromEnvironment('DEMO_LEADERBOARD')) return DemoLeaderboard();
+  // 시연용 빌드(--dart-define=NO_RANKING=true): 랭킹·구글 로그인 없이.
+  if (const bool.fromEnvironment('NO_RANKING')) return const DisabledLeaderboard();
   final configured = kRushLeaderboardAndroidId.isNotEmpty;
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && configured) {
     return PlayGamesLeaderboard(kRushLeaderboardAndroidId);
