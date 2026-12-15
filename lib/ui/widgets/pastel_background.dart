@@ -59,7 +59,8 @@ class _PastelBackgroundState extends State<PastelBackground> {
   void _restartTimer() {
     _timer?.cancel();
     if (!_active) return;
-    final fps = widget.fever ? 24 : 12;
+    // 웹은 그리기가 무거워서 더 드물게 (아주 느린 움직임이라 차이가 거의 없다).
+    final fps = widget.fever ? (kIsWeb ? 12 : 24) : (kIsWeb ? 6 : 12);
     _timer = Timer.periodic(Duration(milliseconds: 1000 ~/ fps), (_) {
       _phase.value = (_clock.elapsedMilliseconds % _period.inMilliseconds) / _period.inMilliseconds;
     });

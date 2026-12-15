@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -57,13 +58,14 @@ class _BubblyButtonState extends ConsumerState<BubblyButton>
   @override
   void initState() {
     super.initState();
-    if (widget.glow) _glow.repeat(reverse: true);
+    // 웹에서는 계속 반짝이면 화면 전체를 매 프레임 다시 그려서 끈다.
+    if (widget.glow && !kIsWeb) _glow.repeat(reverse: true);
   }
 
   @override
   void didUpdateWidget(BubblyButton old) {
     super.didUpdateWidget(old);
-    if (widget.glow && !_glow.isAnimating) {
+    if (widget.glow && !kIsWeb && !_glow.isAnimating) {
       _glow.repeat(reverse: true);
     } else if (!widget.glow && _glow.isAnimating) {
       _glow
@@ -95,7 +97,8 @@ class _BubblyButtonState extends ConsumerState<BubblyButton>
               widget.onPressed!();
             }
           : null,
-      child: AnimatedBuilder(
+      // 반짝임 애니메이션이 이 버튼만 다시 그리게 (화면 전체를 매 프레임 다시 그리지 않게).
+      child: _isolate(AnimatedBuilder(
         animation: _glow,
         builder: (context, child) => AnimatedScale(
           scale: _down ? 0.95 : 1.0 + _glow.value * 0.05,
@@ -124,9 +127,12 @@ class _BubblyButtonState extends ConsumerState<BubblyButton>
           ),
         ),
         child: _face(enabled),
-      ),
+      )),
     );
   }
+
+  /// 계속 반짝이는 버튼만 따로 그린다 (모든 버튼에 씌우면 층이 많아져 오히려 느려진다).
+  Widget _isolate(Widget w) => widget.glow ? RepaintBoundary(child: w) : w;
 
   Widget _face(bool enabled) {
     final c = enabled ? widget.color : Color.lerp(widget.color, Colors.white, 0.6)!;
@@ -258,6 +264,18 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      // 웹에서는 뒤 흐림(BackdropFilter)이 매우 무거워서, 조금 더 불투명한 카드로 대신한다.
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: (opacity + 0.25).clamp(0.0, 0.95)),
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.8), width: 1.5),
+        ),
+        child: child,
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: BackdropFilter(

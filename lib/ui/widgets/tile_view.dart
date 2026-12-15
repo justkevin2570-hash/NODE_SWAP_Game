@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/palette.dart';
@@ -215,12 +216,14 @@ class _TileViewState extends State<TileView> with TickerProviderStateMixin {
                   width: 2,
                 ),
           boxShadow: [
+            // 웹은 흐린 그림자를 그리는 비용이 커서(타일 수십 개를 매 프레임 다시 그림)
+            // 흐림 없는 또렷한 그림자로 입체감만 살린다.
             BoxShadow(
               color: (on ? widget.deep : Palette.lavenderDeep).withValues(
-                alpha: on ? 0.42 : 0.16,
+                alpha: kIsWeb ? (on ? 0.32 : 0.12) : (on ? 0.42 : 0.16),
               ),
-              blurRadius: widget.selected ? 18 : 8,
-              offset: Offset(0, widget.selected ? 8 : 4),
+              blurRadius: kIsWeb ? 0 : (widget.selected ? 18 : 8),
+              offset: Offset(0, widget.selected ? (kIsWeb ? 5 : 8) : (kIsWeb ? 3 : 4)),
             ),
             if (widget.pairMark && !showRing)
               BoxShadow(
