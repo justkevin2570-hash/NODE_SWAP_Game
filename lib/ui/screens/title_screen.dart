@@ -275,7 +275,7 @@ class _Logo extends StatelessWidget {
 
   Widget _tile(String ch, double size, (Color, Color) color, int order, {double tilt = 0}) {
     final (light, deep) = color;
-    return Container(
+    final tile = Container(
       width: size,
       height: size,
       margin: EdgeInsets.all(size * 0.07),
@@ -293,9 +293,13 @@ class _Logo extends StatelessWidget {
         boxShadow: softShadow(deep, blur: size * 0.2, y: size * 0.1, opacity: 0.45),
       ),
       child: Text(ch, style: TextStyle(fontFamily: kFont, fontSize: size * 0.62, color: Palette.ink)),
-    )
+    );
+    final popped = tile
         .animate(delay: delay + (order * 60).ms)
-        .scaleXY(begin: 0, duration: 600.ms, curve: Curves.elasticOut)
+        .scaleXY(begin: 0, duration: 600.ms, curve: Curves.elasticOut);
+    // 웹에서는 계속 통통 튀는 움직임을 끈다 (그림자 12개를 매 프레임 다시 그려 버벅인다).
+    if (kIsWeb) return popped;
+    return popped
         .animate(onPlay: (c) => c.repeat(reverse: true))
         .moveY(begin: 0, end: -size * 0.1, duration: (900 + order * 50).ms, curve: Curves.easeInOut);
   }

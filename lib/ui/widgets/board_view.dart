@@ -313,7 +313,8 @@ class BoardViewState extends State<BoardView> with TickerProviderStateMixin {
               borderRadius: BorderRadius.circular(34),
               border: Border.all(color: Colors.white, width: 2),
             ),
-            child: child,
+            // 타일 묶음은 따로 그려 둔다 (테두리 빛이나 흔들림 때 타일을 다시 그리지 않게).
+            child: RepaintBoundary(child: child),
           ),
         );
       },

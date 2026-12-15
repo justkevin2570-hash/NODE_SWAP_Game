@@ -65,7 +65,8 @@ class _TimerBarState extends State<TimerBar> with SingleTickerProviderStateMixin
   Widget build(BuildContext context) {
     final critical = widget.remainingMs <= 10000 && !widget.fever;
     final secs = (widget.remainingMs / 1000).ceil();
-    return AnimatedBuilder(
+    // 시간 막대는 계속 바뀌므로 따로 그린다 (화면의 나머지를 매번 다시 그리지 않게).
+    return RepaintBoundary(child: AnimatedBuilder(
       animation: _beat,
       builder: (context, _) {
         final pulse = critical ? _beat.value : 0.0;
@@ -136,7 +137,7 @@ class _TimerBarState extends State<TimerBar> with SingleTickerProviderStateMixin
           ],
         );
       },
-    );
+    ));
   }
 }
 
