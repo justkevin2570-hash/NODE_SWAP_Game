@@ -31,6 +31,14 @@ const Map<String, String> _en = {
   // 로고
   '로고': 'Logo',
 
+  // 웹 체험판
+  '랭킹은 앱에서!': 'Rankings are in the app!',
+  '안드로이드 앱에서 러시 점수로\n다른 사람들과 주간 랭킹을 겨룰 수 있어요.':
+      'In the Android app, your Rush scores\ncompete on the weekly leaderboard.',
+  'Google Play에서 받기': 'Get it on Google Play',
+  '닫기': 'Close',
+  '앱에서 랭킹 도전': 'Compete in the app',
+
   // 타이틀
   '밀고, 돌리고, 대칭을 완성하세요!': 'Swap, rotate, make it symmetric!',
   '러시 시작': 'Start Rush',

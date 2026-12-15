@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../audio/audio_engine.dart';
 import '../../core/palette.dart';
 import '../../core/storage.dart';
+import '../../core/store_link.dart';
 import '../../core/theme.dart';
 import '../../online/leaderboard.dart';
 import '../../game/game_state.dart';
@@ -348,6 +350,9 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             Icons.emoji_events_rounded,
             () => Navigator.of(context).push(softRoute(const RankingScreen())),
           ),
+        ] else if (kIsWeb) ...[
+          const SizedBox(height: 12),
+          small(tr('앱에서 랭킹 도전'), Icons.emoji_events_rounded, () => showGetAppDialog(context)),
         ],
       ];
     }

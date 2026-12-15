@@ -1,5 +1,6 @@
 # GitHub Pages (Settings → Pages → master 브랜치 /docs)
-# 공개 페이지: index.md(홈), privacy-policy.md(개인정보처리방침)
+# 공개 페이지: index.md(홈), privacy-policy.md(개인정보처리방침), play/(웹 체험판, 랭킹 없음)
+# 웹 체험판 다시 만들기: tools/build_web_trial.sh
 title: Symmetry Rush
 description: 밀고, 돌리고, 대칭을 완성하는 파스텔 퍼즐 게임
 exclude:
