@@ -1,3 +1,7 @@
+---
+title: Symmetry Rush 개인정보처리방침 (Privacy Policy)
+---
+
 # Symmetry Rush 개인정보처리방침
 
 시행일: 2026년 11월 20일
@@ -20,7 +24,7 @@ Symmetry Rush(이하 "앱")는 사용자의 개인정보를 소중히 여깁니�
 
 ## 3. 기기에만 저장되는 정보
 게임 진행을 위해 아래 정보는 **사용자의 기기 안에만** 저장되며 개발자는 볼 수 없습니다.
-- 최고 점수, 클래식 모드 별 기록, 아직 랭킹에 올리지 못한 점수
+- 최고 점수, 스테이지 별 기록, 오늘의 퍼즐 연속 기록, 아직 랭킹에 올리지 못한 점수
 - 설정 (배경음악·효과음 볼륨, 진동, 짝 칸 표시, 튜토리얼 확인 여부)
 
 앱의 설정 화면에서 "기록 초기화"를 누르거나 앱을 삭제하면 이 정보는 모두 지워집니다.
@@ -49,7 +53,7 @@ Effective date: November 20, 2026
 
 - **The developer collects no personal information** and has no accounts of its own.
 - **Leaderboard (Google Play Games Services):** if you sign in to Play Games, your Play Games profile (nickname, avatar, player ID) and your Rush scores with timestamps are sent to and stored by **Google**, and are visible to other players on the leaderboard. This is governed by Google's Privacy Policy (https://policies.google.com/privacy). The developer only sees the leaderboard (nicknames and scores). You can play everything without signing in, and manage profile visibility or delete data in the Play Games app / Google settings.
-- **On-device data:** best scores, classic stars, unsent scores and settings are stored only on your device. Use "기록 초기화" (reset records) in Settings or uninstall the app to delete them.
+- **On-device data:** best scores, stage stars, Daily Puzzle streaks, unsent scores and settings are stored only on your device. Use "기록 초기화" (reset records) in Settings or uninstall the app to delete them.
 - **No other sharing:** apart from the leaderboard data sent to Google Play Games Services, nothing is shared. No advertising, analytics or tracking SDKs are used.
 - **Permissions:** INTERNET and ACCESS_NETWORK_STATE are used for the leaderboard connection and the music playback library.
 - **Contact:** justkevin2570@gmail.com
