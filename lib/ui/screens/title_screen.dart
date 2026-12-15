@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:clock/clock.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../audio/audio_engine.dart';
 import '../../core/palette.dart';
 import '../../core/storage.dart';
+import '../../core/store_link.dart';
 import '../../core/theme.dart';
 import '../../game/logic/board.dart';
 import '../../game/logic/daily.dart';
@@ -109,6 +111,15 @@ class _TitleScreenState extends ConsumerState<TitleScreen> {
                             color: Palette.butter,
                             deep: Palette.butterDeep,
                             onPressed: () => _go(const RankingScreen()),
+                          ),
+                          const Spacer(),
+                        ] else if (kIsWeb) ...[
+                          // 웹 체험판: 트로피를 누르면 앱 설치 안내
+                          RoundIconButton(
+                            icon: Icons.emoji_events_rounded,
+                            color: Palette.butter,
+                            deep: Palette.butterDeep,
+                            onPressed: () => showGetAppDialog(context),
                           ),
                           const Spacer(),
                         ],

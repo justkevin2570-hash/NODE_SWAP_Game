@@ -11,11 +11,15 @@ title: Symmetry Rush
 - **오늘의 퍼즐**: 매일 새로운 한 판
 - 회원가입 없음, 광고 없음
 
+**[▶ 웹에서 바로 해 보기](play/)** (설치 없이, 랭킹 제외)
+
 [Google Play에서 받기](https://play.google.com/store/apps/details?id=com.symmetryrush.game)
 
 ---
 
 Swap tiles and rotate the board to complete the symmetry. A pastel puzzle game with a 60-second Rush, 300 stages and a Daily Puzzle. No sign-up, no ads.
+
+**[▶ Play in your browser](play/)** (no install, no leaderboard)
 
 [Get it on Google Play](https://play.google.com/store/apps/details?id=com.symmetryrush.game)
 
