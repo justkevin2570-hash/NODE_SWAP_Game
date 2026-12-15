@@ -1,0 +1,7 @@
+# GitHub Pages (Settings → Pages → master 브랜치 /docs)
+# 공개 페이지: index.md(홈), privacy-policy.md(개인정보처리방침)
+title: Symmetry Rush
+description: 밀고, 돌리고, 대칭을 완성하는 파스텔 퍼즐 게임
+exclude:
+  - release-checklist.md
+  - store-listing.md
